@@ -92,19 +92,20 @@ foreach ($tex in $spec.textures) {
     elseif ($style -eq "plaque_text") {
         Draw-CoverCrop $g $srcPath $w $h
         $hasExtra = ($tex.PSObject.Properties.Name -contains "extra")
-        $fSizeT = if ($w -eq 1024) { 86 } else { 42 }
-        $fSizeS = if ($w -eq 1024) { 24 } else { 20 }
+        $tLen = $tex.title.Length
+        $fSizeT = if ($w -eq 1024) { 84 } elseif ($tLen -le 8) { 36 } elseif ($tLen -le 10) { 32 } else { 27 }
+        $fSizeS = if ($w -eq 1024) { 24 } else { 19 }
         $fTitle = Get-BestFont @("SimSun", "KaiTi", "Microsoft YaHei") $fSizeT ([System.Drawing.FontStyle]::Bold)
         $fSub = Get-BestFont @("Microsoft YaHei", "SimSun") $fSizeS ([System.Drawing.FontStyle]::Regular)
-        $tRect = if ($hasExtra) { New-Object System.Drawing.RectangleF(36, 36, ($w - 72), 78) } else { New-Object System.Drawing.RectangleF(64, 34, ($w - 128), 118) }
-        Draw-ChiseledText $g $tex.title $fTitle ([System.Drawing.Color]::FromArgb(255, 245, 214, 138)) ([System.Drawing.Color]::FromArgb(215, 10, 6, 4)) $tRect 3
+        $tRect = if ($hasExtra) { New-Object System.Drawing.RectangleF(38, 34, ($w - 76), 72) } else { New-Object System.Drawing.RectangleF(64, 34, ($w - 128), 118) }
+        Draw-ChiseledText $g $tex.title $fTitle ([System.Drawing.Color]::FromArgb(255, 245, 214, 138)) ([System.Drawing.Color]::FromArgb(215, 10, 6, 4)) $tRect 2
         $bSub = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(245, 224, 192, 128))
-        $sY = if ($hasExtra) { 120 } else { 154 }
-        Draw-Centered $g $tex.subtitle $fSub $bSub (New-Object System.Drawing.RectangleF(40, $sY, ($w - 80), 44))
+        $sY = if ($hasExtra) { 114 } else { 154 }
+        Draw-Centered $g $tex.subtitle $fSub $bSub (New-Object System.Drawing.RectangleF(40, $sY, ($w - 80), 42))
         if ($hasExtra) {
-            $fEx = Get-BestFont @("Microsoft YaHei", "SimSun") 16 ([System.Drawing.FontStyle]::Regular)
+            $fEx = Get-BestFont @("Microsoft YaHei", "SimSun") 15 ([System.Drawing.FontStyle]::Regular)
             $bEx = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(225, 200, 182, 152))
-            Draw-Centered $g $tex.extra $fEx $bEx (New-Object System.Drawing.RectangleF(40, 166, ($w - 80), 40))
+            Draw-Centered $g $tex.extra $fEx $bEx (New-Object System.Drawing.RectangleF(40, 162, ($w - 80), 38))
             $fEx.Dispose(); $bEx.Dispose()
         }
         $fTitle.Dispose(); $fSub.Dispose(); $bSub.Dispose()

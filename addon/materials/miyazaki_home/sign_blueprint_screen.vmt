@@ -1,7 +1,6 @@
-"LightmappedGeneric"
+"UnlitGeneric"
 {
 	"$basetexture" "miyazaki_home/sign_blueprint_screen"
 	"$surfaceprop" "wood"
-	"$color2" "[0.82 0.82 0.82]"
 	"$nolod" "1"
 }

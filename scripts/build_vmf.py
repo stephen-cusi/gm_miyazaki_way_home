@@ -216,6 +216,14 @@ class VMFBuilder:
             p["modelscale"] = str(scale)
         self.add_point_entity("prop_dynamic_override", origin, p)
 
+    def add_static_furniture(self, model, origin, angles=(0, 0, 0)):
+        self.add_point_entity("prop_physics_override", origin, {
+            "model": model,
+            "angles": f"{angles[0]} {angles[1]} {angles[2]}",
+            "spawnflags": "8",  # motion disabled
+            "disableshadows": "0",
+        })
+
     def add_sprite(self, origin, rgb=(255, 198, 110), scale=0.6, alpha=160, mat="sprites/lamphalo1.vmt"):
         self.add_point_entity("env_sprite", origin, {
             "model": mat,
@@ -382,9 +390,9 @@ def build_map():
     m.add_box(96, -400, 184, 260, -372, 224, tex=T_STONE_ARCH, detail=True)
     m.add_sprite((178, -366, 168), (255, 200, 108), scale=0.85, alpha=165)
 
-    # Iron churchyard fence accents along East overlook
-    for fy in (-240, -80, 80, 240):
-        m.add_prop("models/props_c17/fence01a.mdl", (246, fy, 40), angles=(0, 90, 0), solid=0)
+    # Gothic stone battlements / merlons along East overlook parapet (zero clipping!)
+    for my in range(-352, 360, 64):
+        m.add_box(240, my, 36, 256, my + 32, 58, tex=T_GOTHIC, detail=True)
 
     # North wall with Shortcut Iron Gate opening (X -128..0, Z 0..144)
     m.add_box(-640, 368, 0, -128, 384, 192, tex=T_GOTHIC)
@@ -410,11 +418,11 @@ def build_map():
     m.add_box(-336, -156, 0, -304, -124, 36, tex=T_STONE_COL, detail=True)
     m.add_prop("models/props_lab/citizenradio.mdl", (-320, -140, 37), angles=(0, 60, 0))
 
-    # Tree Sentinel statue (clean spacing from plaque!)
-    m.add_box(0, -236, 0, 96, -148, 36, tex=T_MARBLE, detail=True)
-    m.add_prop("models/props_c17/statue_horse.mdl", (48, -192, 36), angles=(0, 180, 0))
-    m.add_sign(-16, -244, 0, 112, -238, 64, "south", "sign_tree_sentinel", 512, 256)
-    m.add_sign(-16, -146, 0, 112, -140, 64, "north", "sign_tree_sentinel", 512, 256)
+    # Tree Sentinel statue (raised marble plinth + plaques strictly below hooves/tail!)
+    m.add_box(-16, -240, 0, 112, -144, 56, tex=T_MARBLE, detail=True)
+    m.add_prop("models/props_c17/statue_horse.mdl", (48, -192, 56), angles=(0, 180, 0))
+    m.add_sign(4, -244, 6, 92, -240, 50, "south", "sign_tree_sentinel", 512, 256)
+    m.add_sign(4, -144, 6, 92, -140, 50, "north", "sign_tree_sentinel", 512, 256)
 
     for (lx, ly, yaw) in [(184, 312, 225), (-560, 296, 315)]:
         m.add_prop("models/props_c17/lamppost03a_on.mdl", (lx, ly, 0), angles=(0, yaw, 0))
@@ -539,13 +547,13 @@ def build_map():
     m.add_sign(1418, 64, -220, 1424, 192, -96, "west", "sign_poison_quote", 512, 512)
     m.add_sign(1448, 64, -220, 1454, 192, -96, "east", "sign_poison_quote", 512, 512)
 
-    # Boardwalk East -> East Grand Stairs (short jumpable gaps <= 32 units!)
-    m.add_box(1504, 80, -252, 1696, 176, -238, tex=T_WOOD_FL, detail=True)
-    m.add_box(1728, 80, -252, 1920, 176, -238, tex=T_WOOD_FL, detail=True)
-    m.add_box(1952, 80, -252, 2144, 176, -238, tex=T_WOOD_FL, detail=True)
-    # East shore recovery ramp so players who fall near stairs climb RIGHT back up!
-    m.add_ramp_y(2016, 2144, -48, 80, -320, -318, -238, tex=T_WOOD_FL, detail=True)
-    m.add_ramp_y(2016, 2144, 176, 304, -320, -238, -318, tex=T_WOOD_FL, detail=True)
+    # Boardwalk East -> East Grand Stairs (ends cleanly at X=2048, zero wall overlap!)
+    m.add_box(1504, 80, -252, 1664, 176, -238, tex=T_WOOD_FL, detail=True)
+    m.add_box(1696, 80, -252, 1856, 176, -238, tex=T_WOOD_FL, detail=True)
+    m.add_box(1888, 80, -252, 2048, 176, -238, tex=T_WOOD_FL, detail=True)
+    # East shore recovery ramps so players who fall near stairs climb RIGHT back up!
+    m.add_ramp_y(1920, 2048, -48, 80, -320, -318, -238, tex=T_WOOD_FL, detail=True)
+    m.add_ramp_y(1920, 2048, 176, 304, -320, -238, -318, tex=T_WOOD_FL, detail=True)
 
     # Swamp storytelling props: sunken boats, broken piers, cattails, dead trees, green glow wisps
     m.add_prop("models/props_canal/boat001a.mdl", (860, 128, -288), angles=(6, 32, -8))
@@ -572,8 +580,8 @@ def build_map():
     m.add_point_entity("env_cubemap", (1344, 128, -150))
     m.add_point_entity("env_cubemap", (1856, 128, -160))
 
-    # East stone grand staircase up to Anor Londo Buttress (Z -238 -> 64)
-    m.add_stairs(2144, 2592, 64, 192, -238, 64, axis="x", tex=T_STONE_FL2, step_rise=16)
+    # East stone grand staircase up to Anor Londo Buttress (ends strictly at X=2464, flush with landing!)
+    m.add_stairs(2048, 2464, 64, 192, -238, 64, axis="x", tex=T_STONE_FL2, step_rise=14)
     m.add_box(2464, 64, -320, 2656, 256, 64, tex=T_GOTHIC, faces={"top": T_STONE_FL})
     m.add_light((2560, 160, 168), (255, 200, 128), 280, dist50=160, dist0=440)
     m.add_sprite((2560, 160, 180), (255, 204, 120), scale=0.8, alpha=155)
@@ -595,9 +603,9 @@ def build_map():
     m.add_box(2464, 544, 64, 2504, 592, 224, tex=T_GOTHIC)
     m.add_box(2616, 864, 112, 2656, 912, 272, tex=T_GOTHIC)
 
-    # Ornate gothic bridge railing lamps flanking buttress start/end
-    m.add_prop("models/props_canal/canal_bridge_railing_lamps.mdl", (2502, 320, 72), angles=(0, 90, 0), solid=0)
-    m.add_prop("models/props_canal/canal_bridge_railing_lamps.mdl", (2618, 1140, 182), angles=(0, 270, 0), solid=0)
+    # Upright gothic lampposts cleanly placed on flat landings (zero sloped railing clip!)
+    m.add_prop("models/props_c17/lamppost03a_on.mdl", (2484, 212, 64), angles=(0, 0, 0))
+    m.add_prop("models/props_c17/lamppost03a_on.mdl", (2640, 1260, 192), angles=(0, 180, 0))
 
     # Flanking Silver Knight Archer Towers with gothic spires & crimson beacons!
     for (tx, ty) in [(2112, 768), (2944, 960)]:
@@ -739,7 +747,7 @@ def build_map():
     m.add_box(896, 1472, 744, 960, 1552, 768, tex=T_STONE_FL2, detail=True)
     for sx in (800, 672, 544, 416, 288, 160):
         m.add_box(sx - 36, 1480, 744, sx + 36, 1560, 768, tex=T_STONE_FL2, detail=True)
-        m.add_prop("models/props_c17/gravestone_coffinpiece001a.mdl", (sx, 1520, 740), angles=(0, 90, 0))
+        m.add_prop("models/props_c17/gravestone001a.mdl", (sx, 1554, 768), angles=(0, 90, 0), solid=0)
     m.add_point_entity("env_cubemap", (512, 1344, 840))
 
     # ============================================================
@@ -818,16 +826,16 @@ def build_map():
     # Cozy interior + Nano Banana framed cover painting above fireplace!
     m.add_light((-256, 1152, 984), (255, 206, 128), 320, dist50=260, dist0=640)
     m.add_light((-460, 1024, 940), (255, 210, 158), 160, dist50=140, dist0=340)
-    m.add_prop("models/props_c17/furniturefireplace001a.mdl", (-540, 1140, 774), angles=(0, 0, 0))
+    m.add_static_furniture("models/props_c17/furniturefireplace001a.mdl", (-540, 1140, 774), angles=(0, 0, 0))
     m.add_point_entity("env_fire", (-534, 1140, 790), {"firesize": "34", "fireattack": "1", "firetype": "0", "damagescale": "0", "spawnflags": "133"})
     m.add_light((-504, 1140, 824), (255, 148, 54), 260, style=1, dist50=160, dist0=400)
     m.add_sign(-560, 1084, 868, -552, 1196, 980, "east", "art_cover_painting", 512, 512)
 
-    m.add_prop("models/props_c17/furniturecouch001a.mdl", (-352, 1280, 774), angles=(0, 270, 0))
-    m.add_prop("models/props_c17/furniturecouch002a.mdl", (-216, 1320, 774), angles=(0, 225, 0))
-    m.add_prop("models/props_c17/clock01.mdl", (-112, 1368, 774), angles=(0, 180, 0))
-    m.add_prop("models/props_c17/furniturefridge001a.mdl", (-112, 960, 774), angles=(0, 90, 0))
-    m.add_prop("models/props_c17/tv_monitor01.mdl", (-352, 1104, 804), angles=(0, 90, 0))
+    m.add_static_furniture("models/props_c17/furniturecouch001a.mdl", (-352, 1280, 774), angles=(0, 270, 0))
+    m.add_static_furniture("models/props_c17/furniturecouch002a.mdl", (-216, 1320, 774), angles=(0, 225, 0))
+    m.add_static_furniture("models/props_c17/clock01.mdl", (-112, 1368, 774), angles=(0, 180, 0))
+    m.add_static_furniture("models/props_c17/furniturefridge001a.mdl", (-112, 960, 774), angles=(0, 90, 0))
+    m.add_static_furniture("models/props_c17/tv_monitor01.mdl", (-352, 1104, 804), angles=(0, 90, 0))
     m.add_box(-384, 1088, 774, -320, 1120, 804, tex=T_WOOD_BURNT, detail=True)
 
     # 3-button Interactive Control Pedestal inside Study
@@ -837,7 +845,7 @@ def build_map():
 
     # Bathroom stall
     m.add_box(-416, 1232, 774, -404, 1392, 912, tex=T_WOOD_WL, detail=True)
-    m.add_prop("models/props_c17/furnituretoilet001a.mdl", (-496, 1344, 774), angles=(0, 270, 0))
+    m.add_static_furniture("models/props_c17/furnituretoilet001a.mdl", (-496, 1344, 774), angles=(0, 270, 0))
     m.add_sign(-544, 1386, 844, -448, 1392, 892, "south", "sign_toilet_meme", 512, 256)
 
     # Study Desk & Nano Banana Blueprint Screen

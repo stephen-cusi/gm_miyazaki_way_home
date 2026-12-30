@@ -14,7 +14,7 @@ MWH = MWH or {}
 local BGM_CHAN = nil
 local BGM_VOL = math.Clamp(tonumber(cookie.GetString("mwh_bgm_vol", "0.42")) or 0.42, 0, 1)
 local BGM_TRACK = tonumber(cookie.GetString("mwh_bgm_track_v2", "1")) or 1
-local LYRICS_ON = (cookie.GetString("mwh_lyrics_on", "1") ~= "0")
+local LYRICS_ON = (cookie.GetString("mwh_lyrics_on_v2", "0") == "1")
 local BGM_PAUSED = false
 local BGM_IS_URL = false
 local BGM_REQUEST_ID = 0
@@ -75,7 +75,7 @@ end
 
 function MWH.ToggleLyrics()
     LYRICS_ON = not LYRICS_ON
-    cookie.Set("mwh_lyrics_on", LYRICS_ON and "1" or "0")
+    cookie.Set("mwh_lyrics_on_v2", LYRICS_ON and "1" or "0")
     if IsValid(BGM_LRC_BTN) then
         BGM_LRC_BTN:SetText(GetLyricsButtonText())
     end
