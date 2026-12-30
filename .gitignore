@@ -1,0 +1,16 @@
+# Build caches and temporary verification outputs
+__pycache__/
+assets_raw/
+vtf_check/
+vpk_inspect/
+tools_dl/
+*.prt
+*.log
+*.lin
+*.vmx
+*.tmp
+
+# Optional local user override track
+**/custom_bgm.mp3
+**/custom_bgm.wav
+**/custom_bgm.ogg

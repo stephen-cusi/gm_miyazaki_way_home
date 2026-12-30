@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "miyazaki_home/sign_foot_shrine"
+	"$surfaceprop" "wood"
+	"$nolod" "1"
+}

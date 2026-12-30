@@ -1,0 +1,38 @@
+"Water"
+{
+	"$abovewater" "0"
+	"$refracttexture" "_rt_WaterRefraction"
+	"$refractamount" "0.45"
+	"$refracttint" "[.48 .76 .42]"
+
+	"$envmap" "env_cubemap"
+	"$scale" "[1 1]"
+	"$bumpmap" "dev/water_dudv"
+	"$normalmap" "dev/water_normal"
+
+	"$surfaceprop" "water"
+	"$bumpframe" "0"
+
+	"$fogenable" "1"
+	"$fogcolor" "{22 48 18}"
+	"srgb?$fogcolor" "{12 26 10}"
+	"$fogstart" "0.0"
+	"$fogend" "135.0"
+
+	"Proxies"
+	{
+		"AnimatedTexture"
+		{
+			"animatedtexturevar" "$normalmap"
+			"animatedtextureframenumvar" "$bumpframe"
+			"animatedtextureframerate" "22.0"
+		}
+
+		"TextureScroll"
+		{
+			"texturescrollvar" "$bumptransform"
+			"texturescrollrate" "0.035"
+			"texturescrollangle" "38.0"
+		}
+	}
+}

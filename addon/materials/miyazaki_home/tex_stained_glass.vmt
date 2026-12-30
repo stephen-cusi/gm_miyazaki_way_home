@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "miyazaki_home/tex_stained_glass"
+	"$surfaceprop" "glass"
+	"$nolod" "1"
+}

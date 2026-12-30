@@ -1,0 +1,88 @@
+{
+  "output_dir": "C:\\Users\\chihaya\\.gemini\\antigravity\\scratch\\gm_miyazaki_way_home\\assets_raw",
+  "png_dir": "C:\\Users\\chihaya\\.gemini\\antigravity\\scratch\\gm_miyazaki_way_home\\assets_png_v2",
+  "bg_cover": "C:\\Users\\chihaya\\.gemini\\antigravity\\brain\\7cae0493-dcbd-4cf8-996c-9efa88374ded\\dark_fantasy_manor_swamp_1798621726290.jpg",
+  "bg_stone": "C:\\Users\\chihaya\\.gemini\\antigravity\\brain\\7cae0493-dcbd-4cf8-996c-9efa88374ded\\gothic_ashlar_stone_texture_1798621606800.jpg",
+  "bg_glass": "C:\\Users\\chihaya\\.gemini\\antigravity\\brain\\7cae0493-dcbd-4cf8-996c-9efa88374ded\\gothic_stained_glass_bonfire_eclipse_1798621734759.jpg",
+  "bg_stele": "C:\\Users\\chihaya\\.gemini\\antigravity\\brain\\7cae0493-dcbd-4cf8-996c-9efa88374ded\\gothic_slate_monument_bg_1798621776766.jpg",
+  "bg_plaque": "C:\\Users\\chihaya\\.gemini\\antigravity\\brain\\7cae0493-dcbd-4cf8-996c-9efa88374ded\\wooden_temple_plaque_bg_1798621608799.jpg",
+  "bg_shrine": "C:\\Users\\chihaya\\.gemini\\antigravity\\brain\\7cae0493-dcbd-4cf8-996c-9efa88374ded\\shrine_maiden_cathedral_painting_1798621779498.jpg",
+  "bg_blueprint": "C:\\Users\\chihaya\\.gemini\\antigravity\\brain\\7cae0493-dcbd-4cf8-996c-9efa88374ded\\dark_fantasy_level_blueprint_1798621852715.jpg",
+  "textures": [
+    { "name": "tex_gothic_stone", "width": 512, "height": 512, "style": "pure", "src": "bg_stone", "alpha": false },
+    { "name": "tex_stained_glass", "width": 512, "height": 512, "style": "pure", "src": "bg_glass", "alpha": false },
+    { "name": "art_cover_painting", "width": 512, "height": 512, "style": "framed_art", "src": "bg_cover", "alpha": false },
+    {
+      "name": "sign_miyazaki_home", "width": 1024, "height": 256, "style": "plaque_text", "src": "bg_plaque",
+      "title": "宫崎英高之家",
+      "subtitle": "MIYAZAKI'S HOME  ·  历经九九八十一难 · 终于到家",
+      "alpha": false
+    },
+    {
+      "name": "sign_cannot_open", "width": 512, "height": 256, "style": "plaque_text", "src": "bg_plaque",
+      "title": "不能从这一侧打开",
+      "subtitle": "DOES NOT OPEN FROM THIS SIDE",
+      "extra": "（请绕行毒沼泽与大弓屋顶后从背面解锁）",
+      "alpha": false
+    },
+    {
+      "name": "sign_tree_sentinel", "width": 512, "height": 256, "style": "plaque_text", "src": "bg_plaque",
+      "title": "大树守卫（下班保安版）",
+      "subtitle": "建议先绕道，别头铁",
+      "extra": "（他只是站岗的，你打不打都行）",
+      "alpha": false
+    },
+    {
+      "name": "sign_toilet_meme", "width": 512, "height": 256, "style": "plaque_text", "src": "bg_plaque",
+      "title": "灵魂关卡灵感发源地",
+      "subtitle": "（毒沼泽与大弓均诞生于此）",
+      "extra": "INSPIRATION THRONE",
+      "alpha": false
+    },
+    {
+      "name": "sign_corner_ambush", "width": 512, "height": 256, "style": "stone_overlay", "src": "bg_stone",
+      "title": "宫崎英高的怜悯",
+      "subtitle": "拐角必有老六 · 请举盾慢行",
+      "extra": "CHECK YOUR CORNERS",
+      "alpha": false
+    },
+    {
+      "name": "sign_poison_quote", "width": 512, "height": 512, "style": "stele_overlay", "src": "bg_stele",
+      "title": "我就是忍不住\n想做毒沼泽。",
+      "subtitle": "—— 宫崎英高",
+      "extra": "TOXIC SWAMP  ·  浅水斜坡与爬梯可脱困",
+      "alpha": false
+    },
+    {
+      "name": "sign_foot_shrine", "width": 512, "height": 512, "style": "gallery_caption", "src": "bg_shrine",
+      "title": "老贼的神秘收藏室",
+      "subtitle": "恭喜识破虚假建言，发现真·隐藏墙壁",
+      "alpha": false
+    },
+    {
+      "name": "sign_blueprint_screen", "width": 512, "height": 512, "style": "blueprint_overlay", "src": "bg_blueprint",
+      "title": "《艾尔登毒池 2：三倍腐败湖》",
+      "lines": [
+        "毒池面积 +300%  ·  真隐藏墙 ×1 / 假 ×99",
+        "银骑士大弓制导  ·  宝箱怪铁链随机混淆"
+      ],
+      "alpha": false
+    },
+    {
+      "name": "decal_soapstone", "width": 512, "height": 256, "style": "soapstone",
+      "title": "建言 · MESSAGE",
+      "alpha": true
+    },
+    {
+      "name": "fog_gate", "width": 512, "height": 512, "style": "fog_gate",
+      "title": "",
+      "alpha": true
+    },
+    {
+      "name": "thumb_map", "width": 512, "height": 512, "style": "thumb_cover", "src": "bg_cover",
+      "title": "宫崎英高回家的路",
+      "subtitle": "MIYAZAKI'S WAY HOME  ·  V2 REMASTER",
+      "alpha": false
+    }
+  ]
+}

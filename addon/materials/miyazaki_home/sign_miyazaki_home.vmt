@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "miyazaki_home/sign_miyazaki_home"
+	"$surfaceprop" "wood"
+	"$nolod" "1"
+}

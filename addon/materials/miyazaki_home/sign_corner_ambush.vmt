@@ -1,0 +1,6 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "miyazaki_home/sign_corner_ambush"
+	"$surfaceprop" "wood"
+	"$nolod" "1"
+}

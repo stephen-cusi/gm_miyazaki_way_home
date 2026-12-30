@@ -1,0 +1,6 @@
+"LightmappedGeneric"
+{
+	"$basetexture" "miyazaki_home/sign_cannot_open"
+	"$surfaceprop" "wood"
+	"$nolod" "1"
+}

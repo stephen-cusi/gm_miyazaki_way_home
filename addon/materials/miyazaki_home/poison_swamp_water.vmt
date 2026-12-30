@@ -1,0 +1,72 @@
+"Water"
+{
+	"Water_DX60"
+	{
+		"$fallbackmaterial" "nature/water_canals_water_murky_dx70"
+	}
+
+	"Water_DX80"
+	{
+		"$refractamount" ".25"
+	}
+
+	"Water_DX81"
+	{
+		"$refractamount" ".25"
+	}
+
+	"$forceexpensive" "1"
+	"%compilewater" "1"
+	"%tooltexture" "dev/water_normal"
+	"$abovewater" "1"
+
+	"$envmap" "env_cubemap"
+	"$refracttexture" "_rt_WaterRefraction"
+	"$refracttint" "[.48 .76 .42]"
+
+	">=dx90"
+	{
+		"$reflecttexture" "_rt_WaterReflection"
+		"$refractamount" "0.75"
+		"$reflectamount" "0.55"
+		"$reflecttint" "[.64 .84 .58]"
+	}
+
+	"$scale" "[1 1]"
+	"$bumpmap" "dev/water_dudv"
+	"$normalmap" "dev/water_normal"
+
+	"$surfaceprop" "water"
+	"$bottommaterial" "miyazaki_home/poison_swamp_water_beneath"
+	"$bumpframe" "0"
+
+	"$fogenable" "1"
+	"$fogcolor" "{22 48 18}"
+	"srgb?$fogcolor" "{12 26 10}"
+	"$fogstart" "0.0"
+	"$fogend" "150.0"
+
+	"$cheapwaterstartdistance" "2400"
+	"$cheapwaterenddistance" "4200"
+
+	"Proxies"
+	{
+		"AnimatedTexture"
+		{
+			"animatedtexturevar" "$normalmap"
+			"animatedtextureframenumvar" "$bumpframe"
+			"animatedtextureframerate" "22.0"
+		}
+
+		"TextureScroll"
+		{
+			"texturescrollvar" "$bumptransform"
+			"texturescrollrate" "0.035"
+			"texturescrollangle" "38.0"
+		}
+
+		"WaterLOD"
+		{
+		}
+	}
+}
